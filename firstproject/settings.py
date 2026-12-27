@@ -126,3 +126,15 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Render deployment
+import os
+
+SECRET_KEY = os.environ.get('SECRET_KEY', 'local-dev-only-key')
+DEBUG = 'RENDER' not in os.environ
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com']
+
+MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
